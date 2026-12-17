@@ -61,7 +61,7 @@ button:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
 .keys .sm{font-size:17px;color:var(--dim)}
 .acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}
 .acts button{height:64px;font-size:19px;font-weight:700}
-.prep{background:var(--panel);border:1px solid var(--line)}
+.prep{background:var(--panel);border:1px solid var(--line);font-size:17px!important;line-height:1.15}
 .call{background:var(--fire);color:var(--fireInk)}
 .lists{flex:1 1 360px;display:grid;gap:20px;align-content:start}
 .lists h2{font-size:17px;margin:0 0 8px;display:flex;justify-content:space-between;color:var(--dim);font-weight:700}
@@ -81,7 +81,7 @@ button:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
     <div class="screen num empty" id="disp">000</div>
     <div class="keys" id="keys"></div>
     <div class="acts">
-      <button class="prep" id="bPrep">준비 중 등록</button>
+      <button class="prep" id="bPrep">준비 중<br>등록</button>
       <button class="call" id="bCall">호출하기</button>
     </div>
     <div id="status">연결 중…</div>
