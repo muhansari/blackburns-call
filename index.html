@@ -38,7 +38,7 @@ button:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
 .choice.hot{background:var(--fire);color:var(--fireInk);border-color:var(--fire)}
 .choice.hot span{color:#33476a}
 </style>
-<section class="view" id="pick">
+<section class="view on" id="pick">
   <h1>어느 화면으로 쓸까요?</h1>
   <div class="choices">
     <button class="choice hot" data-go="staff"><b>직원 화면</b><span>카운터 휴대폰·태블릿. 주문번호를 눌러 호출합니다.</span></button>
@@ -147,8 +147,8 @@ button:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
   </div>
 </section>
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<div id="errBox" style="display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;color:#000;font:14px/1.4 sans-serif;padding:10px;z-index:99;white-space:pre-wrap"></div>
+<script>window.onerror=function(m,src,l,c){var b=document.getElementById('errBox');b.style.display='block';b.textContent+='오류: '+m+' ('+(l||'?')+':'+(c||'?')+')\n';};</script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -266,7 +266,10 @@ $('bTest').onclick=()=>{if(!unlocked)unlock();queue.push('123');if(!busy)runQueu
 $('bFull').onclick=()=>{const el=document.documentElement;(el.requestFullscreen?el.requestFullscreen():Promise.reject()).catch(()=>{$('mWarn').textContent='전체 화면은 브라우저 메뉴에서 켜 주세요'})};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.wakeLock&&unlocked)navigator.wakeLock.request('screen').catch(()=>{})});
 
-route();showInput();connect();
+route();showInput();setStatus('연결 중…');
+const FB='https://www.gstatic.com/firebasejs/10.14.1/';
+function loadScript(u){return new Promise((ok,ng)=>{const t=document.createElement('script');t.src=u;t.onload=ok;t.onerror=()=>ng(new Error(u.split('/').pop()));document.head.appendChild(t)})}
+loadScript(FB+'firebase-app-compat.js').then(()=>loadScript(FB+'firebase-firestore-compat.js')).then(connect).catch(e=>{setStatus('연결 도구를 불러오지 못했어요 ('+e.message+'). 인터넷을 확인해 주세요.',true);$('mWarn').textContent='연결 실패'});
 }
 </script>
 </body>
