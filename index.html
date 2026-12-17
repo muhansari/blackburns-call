@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>카페 블랙번즈 신촌점 주문 호출</title>
 <meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="주문호출">
 <style>
 /* VOICE everyday shop tool, read from across a room
    IDEA the pickup board above a café counter: a lit signboard of numbers
@@ -73,6 +76,18 @@ button:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
 .row.ready{border-color:#8a7445}
 .none{color:var(--dim);font-size:15px;padding:14px 0}
 #status{font-size:13px;color:var(--dim)}
+@media (max-height:760px) and (max-width:700px){
+#staff{padding:8px 12px 24px;gap:14px}
+.pad{gap:8px}
+.top b{font-size:17px}
+.top .ghost{min-height:34px;font-size:13px}
+.screen{height:72px;font-size:52px;border-radius:14px;padding:0 18px}
+.keys{gap:7px}
+.keys button{height:54px;font-size:26px}
+.acts{gap:7px}
+.acts button{height:56px;font-size:18px}
+.prep{font-size:15px!important}
+}
 #status.bad{color:var(--fire)}
 </style>
 <section class="view" id="staff">
