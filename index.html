@@ -102,8 +102,8 @@ button:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
     <div id="status">연결 중…</div>
   </div>
   <div class="lists">
-    <div><h2><span>픽업 대기 (호출됨)</span><span id="cReady">0</span></h2><div id="lReady"></div></div>
     <div><h2><span>준비 중</span><span id="cPrep">0</span></h2><div id="lPrep"></div></div>
+    <div><h2><span>픽업 대기 (호출됨)</span><span id="cReady">0</span></h2><div id="lReady"></div></div>
     <button class="ghost" id="bClear">모두 비우기 (마감)</button>
   </div>
 </section>
@@ -169,7 +169,7 @@ button:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let orders=[],db=null,input='',mode='',KEY=store.get('storeKey','');
+let orders=[],db=null,input='1',mode='',KEY=store.get('storeKey','');
 
 /* ---------- routing ---------- */
 function route(){
@@ -208,11 +208,11 @@ async function remove(num){if(db)try{await db.doc(num).delete()}catch(e){setStat
 /* ---------- staff ---------- */
 $('keys').innerHTML=['1','2','3','4','5','6','7','8','9','C','0','←'].map(k=>`<button class="${/\d/.test(k)?'num':'sm'}" data-k="${k}">${k==='C'?'지움':k}</button>`).join('');
 $('keys').addEventListener('click',e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;
-  if(k==='C')input='';else if(k==='←')input=input.slice(0,-1);else if(input.length<4)input+=k;showInput()});
+  if(k==='C')input='1';else if(k==='←')input=input.slice(0,-1);else if(input.length<4)input+=k;showInput()});
 function showInput(){$('disp').textContent=input||'000';$('disp').classList.toggle('empty',!input)}
 const clean=()=>{const n=String(parseInt(input,10));return input&&n!=='NaN'?n:''};
-$('bPrep').onclick=()=>{const n=clean();if(!n)return;save(n,{status:'prep'});input='';showInput()};
-$('bCall').onclick=()=>{const n=clean();if(!n)return;callNum(n);input='';showInput()};
+$('bPrep').onclick=()=>{const n=clean();if(!n)return;save(n,{status:'prep'});input='1';showInput()};
+$('bCall').onclick=()=>{const n=clean();if(!n)return;callNum(n);input='1';showInput()};
 function callNum(n){save(n,{status:'ready',calledAt:Date.now()})}
 $('lPrep').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const n=b.dataset.n;
   if(b.dataset.a==='call')callNum(n);else remove(n)});
