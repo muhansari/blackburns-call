@@ -263,7 +263,7 @@ async function runQueue(){
   while(queue.length){
     const n=queue.shift();
     $('fNum').textContent=n;$('flash').classList.remove('on');void $('flash').offsetWidth;$('flash').classList.add('on');
-    for(let i=0;i<reps;i++){chime();await wait(1900);await say(n+'번 고객님, 주문하신 메뉴가 나왔습니다.');await wait(500)}
+    for(let i=0;i<reps;i++){chime();await wait(1100);await say(n+'번 고객님, 주문하신 메뉴가 나왔습니다.');await wait(500)}
     await wait(2500);$('flash').classList.remove('on');
   }
   busy=false;
